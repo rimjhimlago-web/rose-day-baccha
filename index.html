@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Arushi 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  overflow:hidden;
+}
+.slide{
+  width:100vw;height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:40px;
+}
+.slide.active{display:flex}
+.card{
+  background:rgba(255,255,255,0.9);
+  border-radius:25px;
+  padding:35px;
+  max-width:760px;
+  text-align:center;
+  animation:fade 1.2s ease;
+}
+h1{
+  font-family:"Playfair Display",serif;
+  color:#b11226;
+  margin-bottom:20px;
+}
+p{
+  font-size:17px;
+  line-height:1.75;
+  color:#333;
+}
+img{
+  width:230px;
+  border-radius:20px;
+  margin-bottom:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+button{
+  margin-top:25px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+.yes{background:#e63946;color:white}
+.no{background:#555;color:white;position:relative}
+.rose{
+  position:absolute;
+  top:-40px;
+  font-size:28px;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+@keyframes fade{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://dl.dropboxusercontent.com/scl/fi/demo/aj-se-tera-ghar-mera-ho-gaya.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide active">
+  <div class="card">
+    <h1>Happy Rose Day Arushi 🌹</h1>
+    <p>
+      Winter evenings, warm hands, and roasted peanuts.<br>
+      Some feelings don’t rush — they settle slowly.<br>
+      Today felt like the right day to say this gently,<br>
+      without pressure, without drama.
+    </p>
+    <button class="yes" onclick="next()">Next 🌹</button>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <img src="arushi.jpg">
+    <p>
+      You have a calm that feels rare.<br>
+      Not loud, not trying to impress.<br>
+      Just present, just real.<br>
+      And somehow, that matters the most.
+    </p>
+    <button class="yes" onclick="next()">Next</button>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>
+      Love doesn’t need to shout.<br>
+      It understands silence.<br>
+      It stays on ordinary days.<br>
+      It chooses patience over noise.
+    </p>
+    <button class="yes" onclick="next()">Next</button>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>
+      This rose isn’t about expectations.<br>
+      It’s about intention.<br>
+      About respect.<br>
+      About choosing honesty every day.
+    </p>
+    <div>
+      <button class="yes" onclick="next()">Yes 🌹</button>
+      <button class="no" onmouseover="run(this)">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <h1>From Me</h1>
+    <p>
+      Mujhe dramatic pyaar nahi aata, Arushi.<br>
+      Par jo aata hai, wo stable hai.<br>
+      Agar kabhi thak jao,<br>
+      mere saath chup reh lena.<br>
+      Bas sukoon ke liye.
+    </p>
+  </div>
+</div>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let i=0;
+function next(){
+  slides[i].classList.remove("active");
+  i++;
+  if(i<slides.length)slides[i].classList.add("active");
+}
+function run(btn){
+  btn.style.left=Math.random()*200-100+"px";
+  btn.style.top=Math.random()*200-100+"px";
+}
+for(let i=0;i<45;i++){
+  let r=document.createElement("div");
+  r.className="rose";
+  r.innerText="🌹";
+  r.style.left=Math.random()*100+"vw";
+  r.style.animationDuration=5+Math.random()*6+"s";
+  document.body.appendChild(r);
+}
+</script>
+
+</body>
+</html>
